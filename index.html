@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>für kiki</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: linear-gradient(270deg,#0f172a,#1e293b,#020617);
+  background-size: 600% 600%;
+  animation: bgMove 15s ease infinite;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+@keyframes bgMove {
+  0% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+  100% {background-position:0% 50%;}
+}
+
+h1 {
+  color: #f472b6;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+}
+
+button {
+  margin: 5px;
+  padding: 10px;
+  border: none;
+  border-radius: 12px;
+  background: #1e293b;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+button:hover {
+  transform: scale(1.1);
+  background: #f472b6;
+}
+
+.card {
+  background: #1e293b;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 15px;
+  animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform: translateY(10px);}
+  to {opacity:1; transform: translateY(0);}
+}
+
+.mood {
+  font-size: 30px;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7,1fr);
+  gap: 5px;
+  margin-top: 20px;
+}
+
+.day {
+  background: #020617;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>für kiki</h1>
+<p>du bist wichtig auch heute</p>
+
+<h2>dein heutiger gedanke</h2>
+<div class="card" id="daily"></div>
+
+<h2>wie war dein tag</h2>
+<div>
+<button onclick="setMood('😄')">😄</button>
+<button onclick="setMood('🙂')">🙂</button>
+<button onclick="setMood('😐')">😐</button>
+<button onclick="setMood('😔')">😔</button>
+<button onclick="setMood('😢')">😢</button>
+<button onclick="setMood('💔')">💔</button>
+</div>
+
+<p class="mood" id="mood"></p>
+
+<h2>wähle dein gefühl</h2>
+
+<div>
+<button onclick="showNote('suizid')">alles zu viel</button>
+<button onclick="showNote('nichtgenug')">nicht genug</button>
+<button onclick="showNote('weiter')">nicht loslassen</button>
+<button onclick="showNote('schlecht')">schlechter tag</button>
+<button onclick="showNote('gut')">guter tag</button>
+<button onclick="showNote('einsam')">einsam</button>
+<button onclick="showNote('angst')">angst</button>
+<button onclick="showNote('müde')">keine energie</button>
+<button onclick="showNote('stress')">stress</button>
+<button onclick="showNote('overthinking')">zu viele gedanken</button>
+</div>
+
+<div class="card" id="note"></div>
+
+<h2>deine tage</h2>
+<div class="calendar" id="calendar"></div>
+
+</div>
+
+<script>
+
+const dailyMessages = [
+"du bist heute hier und das reicht",
+"du hast schon so viel geschafft",
+"kleine schritte sind auch fortschritt",
+"du darfst einfach sein",
+"du bist nicht allein",
+"auch heute geht vorbei",
+"du bist stärker als du denkst",
+"ruhe ist auch wichtig",
+"du darfst stolz sein",
+"es wird wieder heller"
+]
+
+document.getElementById("daily").innerText =
+dailyMessages[Math.floor(Math.random()*dailyMessages.length)]
+
+function setMood(m) {
+  document.getElementById("mood").innerText = "heute fühlst du dich " + m
+
+  let today = new Date().toDateString()
+  localStorage.setItem(today,m)
+  loadCalendar()
+}
+
+const notes = {
+
+suizid: [
+"du bist nicht allein",
+"bleib bitte noch hier",
+"es wird nicht immer so bleiben",
+"du bist wichtig auch jetzt",
+"jemand würde dich vermissen",
+"dein leben hat wert",
+"bitte hol dir hilfe",
+"ein moment nach dem anderen"
+],
+
+nichtgenug: [
+"du bist genug",
+"du musst nichts beweisen",
+"du bist wertvoll",
+"du bist mehr als deine zweifel",
+"du bist richtig so",
+"dein wert ist echt",
+"du bist wichtig"
+],
+
+weiter: [
+"heilung braucht zeit",
+"du darfst noch fühlen",
+"du wächst daran",
+"es wird leichter",
+"du wirst loslassen können",
+"du gehst vorwärts auch langsam"
+],
+
+schlecht: [
+"schlechte tage sind okay",
+"du musst heute nichts leisten",
+"ruhe dich aus",
+"du kommst da durch",
+"es geht vorbei",
+"du darfst schwach sein"
+],
+
+gut: [
+"genieß es",
+"du hast es verdient",
+"bleib im moment",
+"du bist stolz wert",
+"mehr davon kommt",
+"du hast das geschafft"
+],
+
+einsam: [
+"du bist nicht unsichtbar",
+"du bist wichtig",
+"verbindung kommt zurück",
+"du wirst gesehen",
+"du bist nicht allein"
+],
+
+angst: [
+"du bist sicher",
+"atme ruhig",
+"das geht vorbei",
+"du kannst das",
+"dein körper beruhigt sich"
+],
+
+müde: [
+"pause ist okay",
+"du darfst schlafen",
+"du brauchst ruhe",
+"kleine schritte",
+"morgen ist neu"
+],
+
+stress: [
+"du musst nicht alles heute schaffen",
+"eins nach dem anderen",
+"du bist nicht hinterher",
+"du darfst langsamer sein",
+"ruhe hilft dir"
+],
+
+overthinking: [
+"nicht jeder gedanke ist wahr",
+"lass es ziehen",
+"du musst nicht alles lösen",
+"dein kopf darf ruhig werden",
+"du bist mehr als deine gedanken"
+]
+
+}
+
+function showNote(type) {
+  let arr = notes[type]
+  let text = arr[Math.floor(Math.random()*arr.length)]
+  document.getElementById("note").innerText = text
+}
+
+function loadCalendar() {
+  let cal = document.getElementById("calendar")
+  cal.innerHTML = ""
+
+  for(let i=0;i<60;i++) {
+    let d = new Date()
+    d.setDate(d.getDate()-i)
+    let key = d.toDateString()
+    let mood = localStorage.getItem(key) || ""
+
+    let div = document.createElement("div")
+    div.className="day"
+    div.innerText = (d.getDate()) + " " + mood
+
+    cal.appendChild(div)
+  }
+}
+
+loadCalendar()
+
+</script>
+
+</body>
+</html>
